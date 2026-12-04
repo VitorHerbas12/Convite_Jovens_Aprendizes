@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Segurança: a página só carrega arquivos dela mesma; nada de scripts ou estilos de terceiros -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Convite · Encontro de jovens aprendizes ZAMP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bloqueado">
+  <a class="pular-link" href="#chegada" data-pular>Pular para o convite</a>
+
+  <!-- Céu, estrelas e astronauta em ASCII (decorativo) -->
+  <canvas id="ceu" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- 1. Primeiro contato -->
+    <section id="intro" class="tela" aria-labelledby="titulo-intro">
+      <div class="lado-texto">
+        <p class="saudacao" aria-label="Olá, ZAMPERS!"><span aria-hidden="true" id="saudacao-onda">Olá, ZAMPERS!</span></p>
+        <h1 id="titulo-intro">Uma nova conexão<br>começa aqui.</h1>
+        <p class="traco" aria-hidden="true">----</p>
+        <p class="subtitulo">Encontro de jovens aprendizes ZAMP</p>
+
+        <button id="iniciar" class="botao-contorno" type="button">[ INICIAR CONEXÃO ]</button>
+        <p class="dica" id="dica-intro">Role para explorar após iniciar</p>
+
+        <div class="apos-inicio" id="apos-inicio" hidden>
+          <p class="conexao-iniciada">Conexão iniciada.</p>
+          <p class="role">Role para explorar <span class="seta" aria-hidden="true">↓</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Viagem controlada pela rolagem -->
+    <section id="viagem" aria-label="Viagem pelo espaço">
+      <div class="viagem-fixa">
+        <p class="viagem-dica">Role para avançar · Suba para voltar</p>
+        <div class="progresso" aria-hidden="true"><span id="progresso-marca"></span></div>
+        <a class="botao-pular" href="#chegada" data-pular>Pular viagem »</a>
+      </div>
+    </section>
+
+    <!-- 3. Chegada e convite -->
+    <section id="chegada" class="tela" aria-labelledby="titulo-convite">
+      <div class="lado-texto">
+        <p class="nos-vemos" id="nos-vemos">Nos vemos nessa missão!</p>
+
+        <div class="cartao" id="cartao">
+          <!-- FRENTE -->
+          <article class="face frente" id="face-frente" aria-labelledby="titulo-convite">
+            <pre class="logo-ascii" aria-hidden="true" id="logo-ascii"></pre>
+            <p class="sr-only">ZAMP</p>
+            <p class="faixa"><span>ENCONTRO DE JOVENS APRENDIZES</span></p>
+            <h2 id="titulo-convite">Conexões que impulsionam</h2>
+            <p class="descricao" data-texto="descricao"></p>
+
+            <div class="colunas">
+              <ul class="lista-dados">
+                <li><span class="mais" aria-hidden="true">+</span> <span data-texto="data"></span></li>
+                <li><span class="mais" aria-hidden="true">+</span> <span data-texto="horario"></span></li>
+                <li><span class="mais" aria-hidden="true">+</span> <span data-texto="local"></span>
+                  <small class="detalhe" data-texto="localDetalhe"></small></li>
+              </ul>
+              <div class="presenca">
+                <p>Confirme<br>sua presença</p>
+                <a class="qr" data-link-presenca target="_blank" rel="noopener noreferrer">
+                  <img src="qrcode.png" width="104" height="104" alt="QR Code do formulário de confirmação de presença">
+                </a>
+                <a class="link-presenca" data-link-presenca target="_blank" rel="noopener noreferrer">Abrir formulário ↗</a>
+              </div>
+            </div>
+
+            <div class="acoes">
+              <a class="botao-cheio" data-link-presenca target="_blank" rel="noopener noreferrer">Confirmar presença</a>
+              <button class="botao-texto" type="button" data-virar aria-controls="face-verso">Ver programação</button>
+            </div>
+          </article>
+
+          <!-- VERSO -->
+          <article class="face verso" id="face-verso" aria-labelledby="titulo-verso">
+            <p class="faixa"><span>SOBRE O ENCONTRO</span></p>
+            <h2 id="titulo-verso" class="sr-only">Sobre o encontro</h2>
+            <h3><span class="mais" aria-hidden="true">+</span> Objetivo</h3>
+            <p class="objetivo" data-texto="objetivo"></p>
+            <h3><span class="mais" aria-hidden="true">+</span> Programação</h3>
+            <table class="programacao">
+              <caption class="sr-only">Programação do encontro</caption>
+              <thead class="sr-only"><tr><th scope="col">Duração</th><th scope="col">Atividade</th></tr></thead>
+              <tbody id="programacao"></tbody>
+            </table>
+            <div class="acoes">
+              <button class="botao-cheio" type="button" data-virar aria-controls="face-frente">Voltar ao convite</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="rodape" data-texto="rodape"></p>
+        <p class="aviso-dados">Suas respostas vão direto para o formulário oficial do encontro. Esta página não coleta nem guarda nenhum dado.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="astronauta.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

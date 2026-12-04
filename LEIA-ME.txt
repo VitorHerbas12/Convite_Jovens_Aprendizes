@@ -1,0 +1,53 @@
+CONVITE ONLINE · ENCONTRO DE JOVENS APRENDIZES ZAMP
+====================================================
+
+O QUE É
+- Versão web do convite em Python (convite.py): astronauta em ASCII, viagem pela
+  rolagem, chegada e card com frente (convite) e verso (objetivo e programação).
+- Funciona em computador e celular, com teclado e leitor de tela, e respeita a
+  opção "reduzir movimento" do sistema.
+
+COMO VER NO SEU COMPUTADOR
+- Dê dois cliques em index.html (abre no navegador, sem instalar nada).
+- Atalho para testes: index.html?p=1 abre direto no convite.
+
+COMO TROCAR TEXTOS E O LINK DO FORMULÁRIO
+- Abra app.js e edite o bloco CONVITE, no começo do arquivo
+  (data, horário, local, objetivo, programação, rodapé e linkPresenca).
+- Se trocar o formulário, gere um QR Code novo e substitua qrcode.png.
+- Por segurança, o link só é aceito se for https e de Google Forms
+  (forms.gle / docs.google.com) ou Microsoft Forms (forms.office.com /
+  forms.microsoft.com). Qualquer outro endereço deixa os botões desativados.
+
+SEGURANÇA: COMO ESTA PÁGINA FOI FEITA
+- É uma página estática: não tem servidor, banco de dados nem campos para
+  digitar. Ela NÃO coleta nem guarda nenhum dado de quem visita.
+- Não carrega nada de fora (sem fontes, scripts ou rastreadores de terceiros).
+  Uma política de segurança (Content-Security-Policy) no index.html garante isso.
+- Os botões "Confirmar presença" abrem o formulário oficial em uma nova aba.
+- A página pede aos buscadores para não aparecer em resultados (noindex).
+
+SEGURANÇA: COMO CONFIGURAR O FORMULÁRIO (é lá que ficam as respostas)
+Recomendado: Microsoft Forms da conta corporativa ZAMP.
+  - "Somente pessoas da minha organização podem responder"
+  - "Registrar nome" (identifica quem respondeu pelo login, sem pedir dados)
+  - "Uma resposta por pessoa"
+Se continuar no Google Forms:
+  - Coletar e-mails verificados e limitar a 1 resposta por pessoa
+  - Se a ZAMP tiver Google Workspace, restringir a usuários da organização
+Em qualquer um dos dois:
+  - Pergunte só o necessário (ex.: nome, área, confirma presença, restrição
+    alimentar). Não peça CPF, RG, endereço ou dados bancários.
+  - Coloque um aviso no início (LGPD): para que os dados servem, quem vê e que
+    serão apagados após o encontro.
+  - Deixe as respostas visíveis só para quem organiza o encontro.
+
+COMO PUBLICAR (gerar o link)
+Envie a pasta inteira (index.html, style.css, app.js, astronauta.js, qrcode.png).
+Opções, da mais segura para a mais aberta:
+  1. SharePoint / intranet da ZAMP: só quem tem login corporativo acessa.
+  2. Onde está o dashboard ZAMPlay (exige login).
+  3. Hospedagem pública com HTTPS (GitHub Pages, Netlify, Cloudflare Pages):
+     qualquer pessoa com o link vê. A página não contém dados pessoais, mas
+     confirme com a área responsável se o convite pode ser público.
+Use sempre um endereço https://.

@@ -1,0 +1,209 @@
+/* Convite · Encontro de jovens aprendizes ZAMP — versão web */
+:root {
+  --preto: #000;
+  --branco: #fff;
+  --cinza: #a5b0c8;
+  --ciano: #5adcff;
+  --azul: #285aff;
+  --azul-claro: #5a8cff;
+  --dourado: #ffc850;
+  --fundo-cartao: #05091a;
+  --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--preto);
+  color: var(--branco);
+  font-family: var(--mono);
+  line-height: 1.45;
+}
+body.bloqueado { overflow: hidden; }      /* antes do clique, a página não rola */
+
+#ceu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+main { position: relative; z-index: 1; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pular-link {
+  position: fixed; top: 8px; left: 8px; z-index: 10;
+  background: var(--azul); color: var(--branco); padding: 8px 12px;
+  transform: translateY(-150%); transition: transform .2s;
+}
+.pular-link:focus { transform: none; }
+:focus-visible { outline: 3px solid var(--ciano); outline-offset: 3px; }
+
+/* ---------- telas: astronauta à esquerda (no canvas), texto à direita ---------- */
+.tela {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 480px);
+  align-items: center;
+  padding: 40px min(6vw, 72px) 40px 0;
+}
+.lado-texto { grid-column: 2; }
+
+.saudacao { font-size: 1.2rem; margin: 0 0 .6rem; }
+.saudacao .onda { color: var(--ciano); }
+h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.15; margin: 0 0 .9rem; }
+.traco { color: var(--dourado); margin: 0 0 .4rem; }
+.subtitulo { font-size: 1.15rem; margin: 0 0 2.2rem; }
+
+.botao-contorno {
+  font: 700 1.35rem var(--mono);
+  color: var(--azul-claro);
+  background: var(--preto);
+  border: 2px solid var(--azul);
+  padding: .8rem 1.6rem;
+  cursor: pointer;
+  width: 100%;
+  max-width: 380px;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.botao-contorno:hover, .botao-contorno:focus-visible { color: var(--ciano); border-color: var(--ciano); background: #081032; }
+.dica { color: var(--cinza); font-size: .95rem; margin-top: 1.2rem; }
+.apos-inicio .conexao-iniciada { color: var(--ciano); font-size: 1.15rem; margin: 0 0 .3rem; }
+.apos-inicio .role { font-size: 1.15rem; margin: 0; }
+.seta { display: inline-block; color: var(--ciano); font-size: 1.8rem; margin-left: .6rem; animation: pula 1s ease-in-out infinite; }
+@keyframes pula { 50% { transform: translateY(6px); } }
+
+/* ---------- viagem ---------- */
+#viagem { height: 420vh; position: relative; }
+.viagem-fixa {
+  position: sticky; top: 0; height: 100vh; pointer-events: none;
+  opacity: 0; transition: opacity .4s;
+}
+body.viajando .viagem-fixa { opacity: 1; }
+.viagem-dica {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  margin: 0; background: var(--preto); padding: 4px 12px; color: var(--cinza); white-space: nowrap;
+}
+.progresso {
+  position: absolute; right: 28px; top: 25vh; height: 50vh; width: 3px;
+  background: repeating-linear-gradient(to bottom, #16286e 0 4px, transparent 4px 10px);
+}
+.progresso span { position: absolute; left: -5px; width: 13px; height: 13px; background: var(--branco); top: 0; }
+.botao-pular {
+  position: absolute; right: 24px; bottom: 22px; pointer-events: auto;
+  color: var(--azul-claro); border: 2px solid var(--azul); background: var(--preto);
+  padding: .5rem 1rem; text-decoration: none;
+}
+.botao-pular:hover, .botao-pular:focus-visible { color: var(--ciano); border-color: var(--ciano); }
+
+/* ---------- chegada ---------- */
+.nos-vemos { font-size: 1.6rem; font-weight: 700; margin: 0 0 1rem; opacity: 0; transition: opacity .8s; }
+#chegada.chegou .nos-vemos { opacity: 1; }
+
+.cartao {
+  display: grid;
+  perspective: 1400px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.cartao.revelado { opacity: 1; transform: none; }
+.face {
+  grid-area: 1 / 1;
+  background: var(--fundo-cartao);
+  border: 3px solid var(--azul);
+  padding: 22px 26px 24px;
+  backface-visibility: hidden;
+  transition: transform .6s ease;
+}
+.verso { transform: rotateY(-180deg); }
+.cartao.virado .frente { transform: rotateY(180deg); }
+.cartao.virado .verso { transform: rotateY(0); }
+
+.logo-ascii {
+  margin: 0 auto 10px; text-align: center; color: var(--azul);
+  font: 700 10px/1.05 var(--mono); letter-spacing: 0; overflow: hidden;
+}
+.logo-ascii b { color: var(--azul-claro); font-weight: 700; }
+.faixa {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 .9rem;
+  font-size: .82rem; letter-spacing: .22em; color: var(--branco); text-align: center;
+}
+.faixa::before, .faixa::after { content: ""; flex: 1; height: 3px; background: var(--azul); min-width: 12px; }
+.face h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.12; margin: 0 0 .9rem; }
+.descricao { margin: 0 0 1.2rem; font-size: .95rem; }
+
+.colunas { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: start; }
+.lista-dados { list-style: none; padding: 0; margin: .3rem 0 0; display: grid; gap: .55rem; font-size: 1.02rem; }
+.mais { color: var(--azul-claro); font-weight: 700; }
+.lista-dados .detalhe { display: block; margin-left: 1.25em; color: var(--cinza); font-size: .85rem; }
+.presenca { border-left: 2px solid var(--azul); padding-left: 18px; text-align: center; font-size: .92rem; }
+.presenca p { margin: 0 0 .5rem; }
+.qr { display: inline-block; background: var(--branco); padding: 6px; line-height: 0; }
+.qr img { image-rendering: pixelated; }
+.link-presenca { display: block; margin-top: .4rem; color: var(--cinza); font-size: .8rem; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 1.3rem; }
+.botao-cheio {
+  display: inline-block; font: 700 1.1rem var(--mono); color: var(--branco); background: var(--azul);
+  border: 2px solid var(--azul); border-radius: 8px; padding: .7rem 1.4rem; cursor: pointer; text-decoration: none;
+}
+.botao-cheio:hover, .botao-cheio:focus-visible { background: var(--azul-claro); border-color: var(--ciano); }
+.botao-texto {
+  font: 700 1rem var(--mono); color: var(--azul-claro); background: transparent;
+  border: 2px solid var(--azul); border-radius: 8px; padding: .65rem 1.1rem; cursor: pointer;
+}
+.botao-texto:hover, .botao-texto:focus-visible { color: var(--ciano); border-color: var(--ciano); }
+
+.verso h3 { font-size: 1.1rem; color: var(--ciano); margin: .6rem 0 .4rem; font-weight: 400; }
+.objetivo { font-size: .92rem; margin: 0 0 .6rem; }
+.programacao { border-collapse: collapse; font-size: .9rem; width: 100%; }
+.programacao td { vertical-align: top; padding: .3rem 0; }
+.programacao td:first-child { color: var(--ciano); white-space: nowrap; padding-right: 1rem; }
+
+.rodape { margin: 1rem 0 .3rem; text-align: center; color: var(--cinza); font-size: .75rem; letter-spacing: .2em; }
+.aviso-dados { margin: 0; text-align: center; color: #6f7a96; font-size: .72rem; }
+
+/* ---------- celular: astronauta em cima, texto embaixo ---------- */
+@media (max-width: 760px) {
+  .tela { grid-template-columns: 1fr; padding: 44vh 18px 32px; align-items: start; }
+  .lado-texto { grid-column: 1; }
+  #chegada.tela { padding-top: 34vh; }
+  .colunas { grid-template-columns: 1fr; }
+  .presenca { border-left: 0; border-top: 2px solid var(--azul); padding: 14px 0 0; }
+  .face { padding: 18px 16px 20px; }
+  .logo-ascii { font-size: 7px; }
+  .progresso { right: 10px; }
+  .viagem-dica { bottom: 74px; font-size: .8rem; }
+  .botao-pular { left: 50%; right: auto; transform: translateX(-50%); }
+}
+
+/* ---------- quem prefere menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- só para testes (?p=) ---------- */
+.teste-chegada #intro, .teste-chegada #viagem { display: none; }
+.teste-chegada .cartao { opacity: 1; transform: none; }
+.teste-viagem #intro .lado-texto { visibility: hidden; }
+.teste-viagem .viagem-fixa { position: fixed; inset: 0; opacity: 1; }
+.teste-chegada *, .teste-viagem * { transition: none !important; }
+.teste-chegada .nos-vemos { opacity: 1; }
+
+/* ---------- a coluna de texto nunca passa da largura da tela ---------- */
+body { overflow-x: clip; }   /* corta sobras laterais sem criar uma segunda rolagem */
+.lado-texto, .cartao, .face { min-width: 0; max-width: 100%; }
+.logo-ascii { max-width: 100%; }
+@media (max-width: 760px) {
+  .botao-contorno { max-width: 100%; }
+  .face h2 { font-size: 1.55rem; }
+  .faixa { font-size: .68rem; letter-spacing: .14em; gap: 8px; }
+  .logo-ascii { font-size: 5.6px; }
+}
